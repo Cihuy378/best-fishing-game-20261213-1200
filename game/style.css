@@ -1,0 +1,50 @@
+/* Lantern Cove — page shell. The game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0b1026;
+  background: radial-gradient(120% 90% at 50% 0%, #1b2450 0%, #0b1026 62%, #060818 100%);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #f4ead2;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 234, 210, 0.14);
+  background: #141b3d;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  display: none;
+  max-width: 640px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.no-canvas #fallback { display: block; }
+.no-canvas #game { display: none; }
+
+@media (max-width: 640px) {
+  #stage { padding: 4px; }
+  #game { border-radius: 6px; }
+}
